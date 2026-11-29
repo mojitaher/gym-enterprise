@@ -42,82 +42,79 @@ const navigate=useNavigate()
       </div>
 
       <div className={Classes.content}>
-        <article className={Classes.planCard}>
-          <h3 className={Classes.cardTitle}>{planName}</h3>
+  <div className={Classes.planColumn}>
+    <article className={Classes.planCard}>
+      <h3 className={Classes.cardTitle}>{planName}</h3>
 
-          <div className={Classes.planDetails}>
-            <div className={Classes.chartWrapper}>
-              <GymPerformanceChart
-                data={{
-                  active: usage.trainees.used,
-                  inactive:
-                    usage.trainees.limit - usage.trainees.used,
-                }}
-              />
+      <div className={Classes.planDetails}>
+        <div className={Classes.chartWrapper}>
+          <GymPerformanceChart
+            data={{
+              active: usage.trainees.used,
+              inactive: usage.trainees.limit - usage.trainees.used,
+            }}
+          />
+        </div>
+
+        <div className={Classes.usageList}>
+          {SUBSCRIPTION_USAGE_ITEMS.map((item) => (
+            <div key={item.id} className={Classes.usageItem}>
+              <span className={Classes.usageLabel}>
+                {item.label}:
+              </span>
+
+              <span className={Classes.usageValue}>
+                {usage[item.id].used}/{usage[item.id].limit}
+              </span>
             </div>
-
-            <div className={Classes.usageList}>
-              {SUBSCRIPTION_USAGE_ITEMS.map((item) => (
-                <div
-                  key={item.id}
-                  className={Classes.usageItem}
-                >
-                  <span className={Classes.usageLabel}>
-                    {item.label}:
-                  </span>
-
-                  <span className={Classes.usageValue}>
-                    {usage[item.id].used}/{usage[item.id].limit}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </article>
-
-        <article className={Classes.traineesCard}>
-          <h3 className={Classes.cardTitle}>Last Trainees</h3>
-
-          <div className={Classes.traineesList}>
-            {recentTrainees.map((trainee) => (
-              <p
-                key={trainee.id}
-                className={Classes.traineeName}
-              >
-                {trainee.firstName} {trainee.lastName}
-              </p>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className={Classes.seeMoreButton}
-            onClick={()=>navigate('trainees')}
-          >
-            See more
-          </button>
-        </article>
+          ))}
+        </div>
       </div>
+    </article>
 
-      <div className={Classes.actions}>
-        <Button
-          variant="primary"
-          size="large"
-          startIcon={<img src={heartIcon} alt="" />}
-          className="w-full"
-        >
-          Renewal
-        </Button>
+    <div className={Classes.actions}>
+      <Button
+        variant="primary"
+        size="large"
+        startIcon={<img src={heartIcon} alt="" />}
+        className="w-full"
+      >
+        Renewal
+      </Button>
 
-        <Button
-          variant="secondary"
-          size="large"
-          startIcon={<img src={addIcon} alt="" />}
-          className="w-full"
-        >
-          Upgrade
-        </Button>
-      </div>
+      <Button
+        variant="secondary"
+        size="large"
+        startIcon={<img src={addIcon} alt="" />}
+        className="w-full"
+      >
+        Upgrade
+      </Button>
+    </div>
+  </div>
+
+  <article className={Classes.traineesCard}>
+    <h3 className={Classes.cardTitle}>Last Trainees</h3>
+
+    <div className={Classes.traineesList}>
+      {recentTrainees.map((trainee) => (
+        <p key={trainee.id} className={Classes.traineeName}>
+          {trainee.firstName} {trainee.lastName}
+        </p>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      className={Classes.seeMoreButton}
+      onClick={() => navigate("trainees")}
+    >
+      See more
+    </button>
+  </article>
+</div>
+
+      
     </section>
   );
 }
