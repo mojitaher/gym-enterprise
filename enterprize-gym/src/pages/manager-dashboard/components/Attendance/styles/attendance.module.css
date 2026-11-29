@@ -1,0 +1,90 @@
+.attendance {
+    width: 100%;
+    min-height: 100%;
+    padding: 14px 0;
+    color: #e8edf4;
+    background: #09131b;
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* Previous Days Button */
+
+.previousDays {
+    width: auto;
+}
+
+/* Cards Container */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 268px);
+    grid-auto-rows: 218px;
+    gap: 16px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* SquareCard */
+
+.squareCard {
+    width: 268px;
+    height: 218px;
+    min-width: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Tablet */
+
+/* Tablet */
+
+@media (min-width: 750px) and (max-width: 1200px) {
+    .categories {
+        grid-template-columns: repeat(2, 340px);
+    }
+
+    .squareCard {
+        width: 340px;
+        height: 218px;
+    }
+
+    .previousDays {
+        width: 169px;
+    }
+}
+/* Mobile */
+
+@media (max-width: 750px) {
+    .attendance {
+        padding: 12px 0;
+    }
+
+    .header {
+        margin-bottom: 18px;
+    }
+
+    .previousDays {
+        width: 100%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 177px);
+        grid-auto-rows: 218px;
+        gap: 14px;
+    }
+
+    .squareCard {
+        width: 177px;
+        height: 218px;
+    }
+}

@@ -5,4 +5,6 @@
  */
 export default interface SQUARE_CARD_PROPS_INTERFACE {
   text: string;
+  onClick?:()=>void;
+  className?:string;
 }
