@@ -34,7 +34,9 @@ import { SUPERADMIN_DASHBOARD_COMPONENT_ENUM } from "../pages/superadmin-dashboa
 import ChangeSubscription from "../pages/superadmin-dashboard/components/Subscriptions/components/subscriptionChange";
 import ReportDetails from "../pages/superadmin-dashboard/components/report/components/ReportDetails";
 import SuspendsDetail from "../pages/superadmin-dashboard/components/suspend/components/suspendsDetail";
-
+import { MANAGER_DASHBOARD_COMPONENT_ENUM } from "../pages/manager-dashboard/enums/ManagerDashboardComponentEnum";
+import { MANAGER_DASHBOARD_COMPONENTS } from "../pages/manager-dashboard/constants/ManagerDashboardConstant";
+///super admin dashbord
 const AnalyticsPage =
   SUPERADMIN_DASHBOARD_COMPONENTS[
     SUPERADMIN_DASHBOARD_COMPONENT_ENUM.ANALYTICS
@@ -59,7 +61,41 @@ const SuspendsPage =
   SUPERADMIN_DASHBOARD_COMPONENTS[
     SUPERADMIN_DASHBOARD_COMPONENT_ENUM.SUSPENDS
   ];
+//manager dashbord
+const ManagerSubscriptionPage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.SUBSCRIPTIONSTATUS
+  ];
 
+const ManagerAttendancePage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.ATTENDANCE
+  ];
+
+const ManagerTraineesPage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.TRAINEES
+  ];
+
+const ManagerPlansPage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.PLANS
+  ];
+
+const ManagerGymProfilePage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.GYM_PROFILE
+  ];
+
+const ManagerCoachesPage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.COACHES
+  ];
+
+const ManagerReportsPage =
+  MANAGER_DASHBOARD_COMPONENTS[
+    MANAGER_DASHBOARD_COMPONENT_ENUM.REPORT
+  ];
 export function AppRouter() {
   return (
     <Routes>
@@ -144,9 +180,41 @@ export function AppRouter() {
 />
       </Route>
       <Route
-        path="/dashboard/manager"
-        element={<ManagerDashboard />}
-      />
+  path="/dashboard/manager"
+  element={<ManagerDashboard />}
+>
+  <Route index element={<ManagerSubscriptionPage />} />
+
+  <Route
+    path="attendance"
+    element={<ManagerAttendancePage />}
+  />
+
+  <Route
+    path="trainees"
+    element={<ManagerTraineesPage />}
+  />
+
+  <Route
+    path="plans"
+    element={<ManagerPlansPage />}
+  />
+
+  <Route
+    path="gym-profile"
+    element={<ManagerGymProfilePage />}
+  />
+
+  <Route
+    path="coaches"
+    element={<ManagerCoachesPage />}
+  />
+
+  <Route
+    path="reports"
+    element={<ManagerReportsPage />}
+  />
+</Route>
       <Route
         path="/dashboard/coach"
         element={<CoachDashboard />}

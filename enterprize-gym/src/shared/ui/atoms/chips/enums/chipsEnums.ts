@@ -3,6 +3,11 @@ export enum CHIPS_ENUMS{
     ANALYTICS='Analytics',
     SUBSCRIPTION='Subscriptions',
     REPORTS='reports',
-    SUSPENDS='Suspends'
-
+    SUSPENDS='Suspends',
+    TRAINEES = "TRAINEES",
+    ATTENDANCE = "ATTENDANCE",
+    PLANS = "PLANS",
+    GYMPROFILE = "GYMPROFILE",
+    COACHES = "COACHES",
+    SUBSCRIPTIONSTATUS = "SUBSCRIPTIONSTATUS"
 }

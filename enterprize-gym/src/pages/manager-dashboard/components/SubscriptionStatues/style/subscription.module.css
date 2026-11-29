@@ -1,0 +1,211 @@
+.subscription {
+    width: 100%;
+    min-height: 100%;
+    padding: 14px 0;
+    color: #e8edf4;
+    background: #09131b;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: #a2c8ef;
+    color: #0b2943;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.progressSection {
+    margin-bottom: 19px;
+}
+
+.progressInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.progressTrack {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e0e3e8;
+    direction: rtl;
+}
+
+.progressValue {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(270deg, #0866bd, #73b5f5);
+    transition: width 300ms ease;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 548px));
+    gap: 16.5px;
+}
+
+.planCard,
+.traineesCard {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 548px;
+    height: 276px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #a3c8ec;
+    border-radius: 9px;
+}
+
+.cardTitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.planDetails {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16.5px;
+    height: calc(100% - 28px);
+    direction: ltr;
+}
+
+.chartWrapper {
+    display: flex;
+    align-items: end;
+    justify-content: start;
+    width: 121px;
+    height: 118px;
+}
+
+
+.usageList {
+    display: flex;
+    flex-direction: column;
+    gap: 16.5px;
+    padding-right: 2px;
+    direction: rtl;
+}
+
+.usageItem {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.usageLabel {
+    color: #b9d6f3;
+    font-weight: 700;
+}
+
+.usageValue {
+    color: #e5edf7;
+    font-weight: 700;
+}
+
+.traineesCard {
+    display: flex;
+    flex-direction: column;
+}
+
+.traineesList {
+    display: flex;
+    flex-direction: column;
+    gap: 16.5px;
+    margin-top: 15px;
+    direction: rtl;
+}
+
+.traineeName {
+    margin: 0;
+    color: #c8dcf1;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.seeMoreButton {
+    align-self: center;
+    margin-top: auto;
+    padding: 4px 10px;
+    border: none;
+    background: transparent;
+    color: #b9d6f3;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    width: 50%;
+    margin-top: 18px;
+}
+
+
+
+
+
+@media (max-width: 1100px) {
+    .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .planCard,
+    .traineesCard {
+        max-width: 100%;
+    }
+
+    .actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .planCard,
+    .traineesCard {
+        padding: 10px;
+    }
+
+    .chartWrapper {
+        width: 85px;
+        height: 85px;
+    }
+
+    .usageItem {
+        font-size: 14px;
+    }
+}

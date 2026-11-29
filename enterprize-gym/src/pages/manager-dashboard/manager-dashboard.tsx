@@ -1,40 +1,81 @@
-import { useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+
 import DashboardLayout from "../../shared/ui/organisms/Dashbord/dashbordLayout";
 import { Chip } from "../../shared/ui/atoms/chips/chip";
+
 import { MANAGER_DASHBOARD_COMPONENT_ENUM } from "./enums/ManagerDashboardComponentEnum";
-import { MANAGER_DASHBOARD_COMPONENTS } from "./constants/ManagerDashboardConstant";
+
+import { MANAGER_DASHBOARD_BADGES } from "./constants/ManagerDashboardBadges";
+
 import Classes from "./style/ManagerDashboard.module.css";
 
-export default function ManagerDashboard() {
-  const [activeTab, setActiveTab] = useState<MANAGER_DASHBOARD_COMPONENT_ENUM>(
-    MANAGER_DASHBOARD_COMPONENT_ENUM.ANALYTICS
-  );
+const SIDEBAR_PATHS = {
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.SUBSCRIPTIONSTATUS]:
+    "/dashboard/manager",
 
-  const ActiveComponent = MANAGER_DASHBOARD_COMPONENTS[activeTab];
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.ATTENDANCE]:
+    "/dashboard/manager/attendance",
+
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.TRAINEES]:
+    "/dashboard/manager/trainees",
+
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.PLANS]:
+    "/dashboard/manager/plans",
+
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.GYM_PROFILE]:
+    "/dashboard/manager/gym-profile",
+
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.COACHES]:
+    "/dashboard/manager/coaches",
+
+  [MANAGER_DASHBOARD_COMPONENT_ENUM.REPORT]:
+    "/dashboard/manager/reports",
+};
+
+export default function ManagerDashboard() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const currentTab =
+    location.pathname === "/dashboard/manager"
+      ? MANAGER_DASHBOARD_COMPONENT_ENUM.SUBSCRIPTIONSTATUS
+      : Object.entries(SIDEBAR_PATHS).find(
+          ([, path]) =>
+            path !== "/dashboard/manager" &&
+            (location.pathname === path ||
+              location.pathname.startsWith(`${path}/`))
+        )?.[0];
 
   return (
     <DashboardLayout
       header={
         <div className={Classes.header}>
-          <h1 className={Classes.headerTitle}>پنل منیجر</h1>
+          <h1 className={Classes.headerTitle}>
+            پنل منیجر
+          </h1>
         </div>
       }
       sidebar={
         <nav className={Classes.chipContainer}>
-          {Object.keys(MANAGER_DASHBOARD_COMPONENTS).map((key) => (
+          {MANAGER_DASHBOARD_BADGES.map((badge) => (
             <Chip
-              key={key}
-              onClick={() => setActiveTab(key as MANAGER_DASHBOARD_COMPONENT_ENUM)}
-              className={activeTab === key ? Classes.chipActive : Classes.chipInactive}
+              key={badge.key}
+              iconName={badge.icon}
+              onClick={() => navigate(SIDEBAR_PATHS[badge.key])}
+              className={
+                currentTab === badge.key
+                  ? Classes.chipActive
+                  : Classes.chipInactive
+              }
             >
-              {String(key)}
+              {badge.label}
             </Chip>
           ))}
         </nav>
       }
     >
       <div className={Classes.componentContainer}>
-        <ActiveComponent />
+        <Outlet />
       </div>
     </DashboardLayout>
   );
