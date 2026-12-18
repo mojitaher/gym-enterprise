@@ -36,6 +36,7 @@ import ReportDetails from "../pages/superadmin-dashboard/components/report/compo
 import SuspendsDetail from "../pages/superadmin-dashboard/components/suspend/components/suspendsDetail";
 import { MANAGER_DASHBOARD_COMPONENT_ENUM } from "../pages/manager-dashboard/enums/ManagerDashboardComponentEnum";
 import { MANAGER_DASHBOARD_COMPONENTS } from "../pages/manager-dashboard/constants/ManagerDashboardConstant";
+// import PaymentCallbackPage from "../pages/signup/components/paymentCallback/paymentCallback";
 ///super admin dashbord
 const AnalyticsPage =
   SUPERADMIN_DASHBOARD_COMPONENTS[
@@ -227,6 +228,7 @@ export function AppRouter() {
       <Route path="/500" element={<Error500 />} />
       <Route path="/no-internet" element={<NoInternet />} />
       <Route path="*" element={<Error404 />} />
+      {/* <Route path="/payment/callback" element={<PaymentCallbackPage />} /> */}
     </Routes>
   );
 }

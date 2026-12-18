@@ -13,24 +13,30 @@ export default function ManagerLoginModal({ onSignupClick }: ManagerLoginModalPr
   const [error, setError] = useState<string | null>(null);
 
   const loginMutation = useMutation({
-    mutationFn: ({ username, password }: { username: string; password: string }) =>
-      managerLoginApi(username, password),
+  mutationFn: managerLoginApi,
 
-    onSuccess: (data) => {
-      console.log("Manager login successful:", data);
-      // TODO: redirect to manager dashboard
-    },
+  onSuccess: (data) => {
+    console.log("Manager login successful:", data);
 
-    onError: (error) => {
-      console.error("[ManagerLoginModal] Login failed:", error.message);
-      setError(error.message);
-    },
+    // بعد از مشخص شدن ساختار پاسخ بک‌اند:
+    // ذخیره وضعیت احراز هویت
+    // انتقال به داشبورد
+  },
+
+  onError: (error) => {
+    console.error("[ManagerLoginModal] Login failed:", error.message);
+    setError(error.message);
+  },
+});
+
+const handleSubmit = (username: string, password: string) => {
+  setError(null);
+
+  loginMutation.mutate({
+    username,
+    password,
   });
-
-  const handleSubmit = (username: string, password: string) => {
-    setError(null);
-    loginMutation.mutate({ username, password });
-  };
+};
 
   return (
     <ManagerLoginForm

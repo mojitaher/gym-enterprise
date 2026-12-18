@@ -44,3 +44,39 @@ export interface PlansResponse {
   success: boolean;
   data: Plan[];
 }
+
+
+export interface RegisterPaymentData {
+  paymentId: string;
+  authority: string;
+  amountToman: string;
+  paymentUrl: string;
+}
+
+export interface RegisterPaymentResponse {
+  success: boolean;
+  data: RegisterPaymentData;
+}
+
+
+
+// export interface PaymentCallbackData {
+//   success: boolean;
+//   refId: string;
+//   registrationId: string;
+//   user: {
+//     id: string;
+//     username: string;
+//     role: string;
+//   };
+//   gym: {
+//     id: string;
+//   };
+//   accessToken: string;
+//   expiresIn: string;
+// }
+
+// export interface PaymentCallbackResponse {
+//   success: boolean;
+//   data: PaymentCallbackData;
+// }

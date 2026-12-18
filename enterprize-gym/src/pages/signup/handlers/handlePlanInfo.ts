@@ -1,3 +1,4 @@
+
 import type { Dispatch, SetStateAction } from "react";
 
 import { SIGNUP_STEP_ENUM } from "../enums/signupStep";
@@ -22,7 +23,6 @@ interface Params {
   >;
 
   setCompletedSteps: Dispatch<SetStateAction<Set<SIGNUP_STEP>>>;
-  setCurrentStep: Dispatch<SetStateAction<number>>;
 }
 
 export async function handleSubscriptionPlanSubmit({
@@ -32,7 +32,6 @@ export async function handleSubscriptionPlanSubmit({
   submitPlan,
   setSelectedPlan,
   setCompletedSteps,
-  setCurrentStep,
 }: Params): Promise<void> {
   if (!registrationId) {
     throw new Error("ابتدا اطلاعات مدیر را ثبت کنید");
@@ -45,6 +44,4 @@ export async function handleSubscriptionPlanSubmit({
   setCompletedSteps((prev) =>
     new Set(prev).add(SIGNUP_STEP_ENUM.plan)
   );
-
-  setCurrentStep((prev) => prev + 1);
 }

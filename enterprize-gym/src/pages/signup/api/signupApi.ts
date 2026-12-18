@@ -2,9 +2,11 @@
 import type {
   GymBody,
   OwnerBody,
+  
   PlanBody,
   PlansResponse,
   RegisterOwnerResponse,
+  RegisterPaymentResponse,
 } from "./interfaces/apiInterfaces";
 
 const BASE_URL = "https://stipulate-throttle-zero.ngrok-free.dev";
@@ -141,3 +143,69 @@ export const getPlans = async (): Promise<PlansResponse> => {
 
   return data;
 };
+
+
+/* ---------- ثبت درگاه پرداخت ---------- */
+
+export const registerPayment = async (
+  registrationId: string
+): Promise<RegisterPaymentResponse> => {
+  const response = await fetch(
+    `${BASE_URL}/payment/register/${registrationId}`,
+    {
+      method: "POST",
+      headers,
+      credentials,
+    }
+  );
+
+  const data: RegisterPaymentResponse = await response.json();
+
+  console.log("Register Payment Status:", response.status);
+  console.log("Register Payment Response:", data);
+
+  if (!response.ok || !data.success) {
+    throw new Error("درخواست پرداخت ناموفق بود");
+  }
+
+  if (!data.data?.paymentUrl) {
+    throw new Error("آدرس درگاه پرداخت وجود ندارد");
+  }
+
+  return data;
+};
+
+/* ---------- Callback پرداخت ---------- */
+
+// export const paymentCallback = async (
+//   authority: string,
+//   status: string
+// ): Promise<PaymentCallbackResponse> => {
+//   // سواگر هر دو حالت (حرف بزرگ و کوچک) را required کرده، پس هر دو را می‌فرستیم
+//   const query = new URLSearchParams({
+//     Authority: authority,
+//     authority,
+//     Status: status,
+//     status,
+//   });
+
+//   const response = await fetch(`${BASE_URL}/payment/callback?${query}`, {
+//     method: "GET",
+//     headers,
+//     credentials, // برای ست شدن کوکی refresh_token حتماً لازم است
+//   });
+
+//   const data: PaymentCallbackResponse = await response.json();
+
+//   console.log("Payment Callback Status:", response.status);
+//   console.log("Payment Callback Response:", data);
+
+//   if (!response.ok || !data.success || !data.data?.success) {
+//     throw new Error(
+//       (data as unknown as { message?: string }).message ||
+//         "تایید پرداخت ناموفق بود"
+//     );
+//   }
+
+//   return data;
+// };

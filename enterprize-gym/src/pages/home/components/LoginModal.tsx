@@ -18,15 +18,12 @@ export default function LoginModal() {
   );
 
   const [phone, setPhone] = useState("");
-  // ⛔ کامنت شده: expiresIn غیرفعال شده
-  // const [expiresIn, setExpiresIn] = useState(120);
 
   const sendPhoneCode = useMutation({
     mutationFn: sendPhoneCodeApi,
 
-    onSuccess: (_data) => {
-      // ⛔ کامنت شده: setExpiresIn غیرفعال شده
-      // setExpiresIn(data.data?.expiresIn ?? 120);
+    onSuccess: (data) => {
+      console.log(data)
       setStep(USER_AUTH_STEP_ENUM.verify);
     },
 

@@ -39,6 +39,7 @@ import { TOAST_MESSAGE_ENUM } from "../../shared/ui/atoms/toast/enums/toastMessa
 import type { TOAST_MESSAGE_TYPE } from "../../shared/ui/atoms/toast/types/toastMessageType";
 
 import Classes from "./style/signup.module.css";
+import { registerPayment } from "./api/signupApi";
 
 const EMPTY_MANAGER_INFO: ManagerInfo = {
   firstName: "",
@@ -71,7 +72,7 @@ export default function SignupPage() {
     useState<SUBSCRIPTION_CARD_PROPS_INTERFACE | null>(null);
 
   const { registrationId, saveRegistrationId } = useRegistrationId();
-
+const [isPaymentLoading, setIsPaymentLoading] = useState(false);
   const navigate = useNavigate();
 
   // Toast
@@ -94,11 +95,7 @@ export default function SignupPage() {
 
   const plansQuery = useGetPlans();
 
-  // دریافت آرایه پلن‌ها از پاسخ بک‌اند
-
   const apiPlans = plansQuery.data?.data ?? [];
-
-  // تبدیل پلن‌های بک‌اند به فرمت کارت‌های فرانت‌اند
 
   const plans: SUBSCRIPTION_CARD_PROPS_INTERFACE[] = apiPlans.map(
     (plan, index) => ({
@@ -112,7 +109,6 @@ export default function SignupPage() {
     })
   );
 
-  // ثبت یا ویرایش اطلاعات مدیر
 
   const handleManagerSubmit = async (data: ManagerInfo) => {
     try {
@@ -168,41 +164,58 @@ export default function SignupPage() {
     }
   };
 
-  // ثبت پلن انتخاب‌شده
 
-  const handlePlanSubmit = async (
-    plan: SUBSCRIPTION_CARD_PROPS_INTERFACE
-  ) => {
-    const apiPlan = apiPlans[plan.planNumber - 1];
+ 
+const handlePlanSubmit = async (plan: SUBSCRIPTION_CARD_PROPS_INTERFACE) => {
+  const apiPlan = apiPlans[plan.planNumber - 1];
 
-    if (!apiPlan || !registrationId) {
-      showToast(TOAST_MESSAGE_ENUM.IncompleteInformation);
-      return;
-    }
+  if (!apiPlan || !registrationId) {
+    showToast(TOAST_MESSAGE_ENUM.IncompleteInformation);
+    return;
+  }
 
-    try {
-      await handleSubscriptionPlanSubmit({
-        data: plan,
-        planId: apiPlan.id,
-        registrationId,
-        submitPlan: (id, body) =>
-          submitPlanMutation.mutateAsync({
-            registrationId: id,
-            body,
-          }),
-        setSelectedPlan,
-        setCompletedSteps,
-        setCurrentStep,
-      });
+  setIsPaymentLoading(true);
 
-      showToast(TOAST_MESSAGE_ENUM.PlanSubmitSuccess);
-    } catch (error) {
-      console.error(error);
-      showToast(TOAST_MESSAGE_ENUM.PlanSubmitError);
-    }
-  };
+  try {
+    // مرحله اول: ثبت پلن
+    await handleSubscriptionPlanSubmit({
+      data: plan,
+      planId: apiPlan.id,
+      registrationId,
+      submitPlan: (id, body) =>
+        submitPlanMutation.mutateAsync({ registrationId: id, body }),
+      setSelectedPlan,
+      setCompletedSteps,
+    });
 
-  // نمایش محتوای مراحل ثبت‌نام
+    // مرحله دوم: ایجاد درخواست پرداخت
+    const paymentResponse = await registerPayment(registrationId);
+
+    // ذخیره اطلاعات برای صفحه موفقیت (پسورد ذخیره نمی‌شود)
+    sessionStorage.setItem(
+      "signup_snapshot",
+      JSON.stringify({
+        gymData,
+        managerData: managerData
+          ? {
+              firstName: managerData.firstName,
+              lastName: managerData.lastName,
+              username: managerData.username,
+              phone: managerData.phone,
+            }
+          : null,
+        planData: plan,
+      })
+    );
+
+    // مرحله سوم: انتقال به درگاه زرین‌پال
+    window.location.href = paymentResponse.data.paymentUrl;
+  } catch (error) {
+    console.error("Payment Error:", error);
+    showToast(TOAST_MESSAGE_ENUM.PlanSubmitError);
+    setIsPaymentLoading(false); // فقط در خطا؛ در حالت موفق صفحه ریدایرکت می‌شود
+  }
+};
 
   const renderStepContent = () => {
     switch (SIGNUP_STEPS[currentStep]) {
@@ -241,7 +254,7 @@ export default function SignupPage() {
             onBack={() => handleBack({ currentStep, setCurrentStep })}
             onSubmit={handlePlanSubmit}
             isLoading={plansQuery.isLoading}
-            isSubmitting={submitPlanMutation.isPending}
+            isSubmitting={submitPlanMutation.isPending || isPaymentLoading}
             error={
               plansQuery.error?.message ||
               submitPlanMutation.error?.message
