@@ -9,7 +9,9 @@ import type { ApiErrorResponse } from "./interfaces/apiErrorResponse";
 
 const API_BASE = "/api/auth";
 
-export const sendPhoneCodeApi = async (request: SendPhoneCodeRequest): Promise<SendPhoneCodeResponse> => {
+export const sendPhoneCodeApi = async (
+  request: SendPhoneCodeRequest
+): Promise<SendPhoneCodeResponse> => {
   const response = await fetch(`${API_BASE}/send-code`, {
     method: "POST",
     headers: {
@@ -18,10 +20,13 @@ export const sendPhoneCodeApi = async (request: SendPhoneCodeRequest): Promise<S
     body: JSON.stringify(request),
   });
 
+  const responseData: SendPhoneCodeResponse | ApiErrorResponse =
+    await response.json();
+
   if (!response.ok) {
-    const error: ApiErrorResponse = await response.json();
-    throw new Error(error.message || "خطا در ارسال کد");
+    const error = responseData as ApiErrorResponse;
+    throw new Error(error.message);
   }
 
-  return response.json();
+  return responseData as SendPhoneCodeResponse;
 };

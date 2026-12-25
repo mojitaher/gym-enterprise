@@ -1,18 +1,61 @@
 import Classes from "./style/home.module.css";
+
 import { Button } from "../../shared/ui/atoms/button/button";
+
 import profileIcon from "../../assets/icons/profile1.svg";
 import documentIcon from "../../assets/icons/documentAlign.svg";
+
 import { useNavigate } from "react-router-dom";
-import { useModal } from "./hooks/useLoginModal";
+import { useModal } from "./hooks/useModal";
+
 import AuthModal from "./components/AuthModal";
 import LoginModal from "./components/LoginModal";
+import { sendPhoneCodeApi } from "./api/sendPhoneCode";
+import { verifyCodeApi } from "./api/verifyCode";
+
+import ApiErrorModal from "../../shared/api/copmonents/showApiError/ApiErrorModal";
+
+import usePortal from "../../shared/ui/organisms/portalManager/hooks/usePortal";
+
+import { PORTAL_TYPE_ENUM } from "../../shared/ui/organisms/portalManager/enums/portalManagerEnum";
+import useAppMutation from "../../shared/api/hooks/apiMutationHook";
 
 export default function HomePage() {
   const navigate = useNavigate();
 
-  // Login Modal for Trainer/Coach
+  const { addPortalComponent } = usePortal();
+
+  const handleApiError = (error: Error) => {
+  addPortalComponent({
+    type: PORTAL_TYPE_ENUM.API_ERROR,
+    props: {
+      children: (closeModal) => (
+        <ApiErrorModal
+          message={error.message}
+          closeModal={closeModal}
+        />
+      ),
+    },
+  });
+};
+
+  const sendPhoneCode = useAppMutation({
+    mutationFn: sendPhoneCodeApi,
+    onAppError: handleApiError,
+  });
+
+  const verifyCode = useAppMutation({
+    mutationFn: verifyCodeApi,
+    onAppError: handleApiError,
+  });
+
   const { openModal: openLoginModal } = useModal({
-    content: <LoginModal />,
+    content: (
+      <LoginModal
+        sendPhoneCode={sendPhoneCode}
+        verifyCode={verifyCode}
+      />
+    ),
     title: "ورود ترینر/مربی",
   });
 
@@ -51,6 +94,7 @@ export default function HomePage() {
           >
             Log In
           </Button>
+
           <Button
             variant="secondary"
             size="large"
@@ -58,6 +102,7 @@ export default function HomePage() {
           >
             Sign up your gym
           </Button>
+
           <Button
             variant="primary"
             size="large"

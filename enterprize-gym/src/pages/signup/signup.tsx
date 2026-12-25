@@ -75,8 +75,6 @@ export default function SignupPage() {
 const [isPaymentLoading, setIsPaymentLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Toast
-
   const { addPortalComponent } = usePortal();
 
   const showToast = (message: TOAST_MESSAGE_TYPE) => {

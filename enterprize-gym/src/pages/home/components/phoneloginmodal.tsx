@@ -13,18 +13,21 @@ import Classes from "../style/home.module.css";
 
 export default function PhoneLoginModal({
   onSubmit,
+  isLoading,
 }: PhoneLoginModalProps) {
   const [phone, setPhone] = useState("");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!phone) return;
+
+    if (!phone || isLoading) return;
+
     onSubmit(phone);
   };
 
   return (
-    <form 
-    dir="ltr"
+    <form
+      dir="ltr"
       className={Classes.phoneContent}
       onSubmit={handleSubmit}
     >
@@ -48,8 +51,9 @@ export default function PhoneLoginModal({
         variant={BUTTON_VARIANT_ENUM.primary}
         size={BUTTON_ENUMS_SIZE.large}
         className="w-23!"
+        disabled={isLoading}
       >
-        confirm
+        {isLoading ? "در حال ارسال..." : "confirm"}
       </Button>
     </form>
   );

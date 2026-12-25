@@ -103,6 +103,31 @@ export default function PortalProvider({
                 );
 
                 break;
+                case PORTAL_TYPE_ENUM.API_ERROR: {
+  const { children, ...modalProps } = portal.props;
+
+  const closeModal = () => {
+    cleanup(wrapper, root);
+  };
+
+  const modalContent =
+    typeof children === "function"
+      ? children(closeModal)
+      : children;
+
+  root.render(
+    renderWithProvider(
+      <Modal
+        {...modalProps}
+        onClose={closeModal}
+      >
+        {modalContent}
+      </Modal>
+    )
+  );
+
+  break;
+}
         }
     };
 

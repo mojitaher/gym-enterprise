@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
+
 import usePortal from "../../../shared/ui/organisms/portalManager/hooks/usePortal";
 import { PORTAL_TYPE_ENUM } from "../../../shared/ui/organisms/portalManager/enums/portalManagerEnum";
+
 import type { MODAL_INTERFACES } from "../interfaces/useModalInterface";
-import type { ReactNode } from "react";
 
 export function useModal({ content }: MODAL_INTERFACES) {
   const { addPortalComponent, removeAllPortals } = usePortal();
@@ -10,9 +12,11 @@ export function useModal({ content }: MODAL_INTERFACES) {
     removeAllPortals();
   };
 
-  const openModal = () => {
+  const openModalWithMessage = (message?: string) => {
     const modalContent: ReactNode =
-      typeof content === "function" ? content(closeModal) : content;
+      typeof content === "function"
+        ? content(closeModal, message)
+        : content;
 
     addPortalComponent({
       type: PORTAL_TYPE_ENUM.MODAL,
@@ -22,5 +26,13 @@ export function useModal({ content }: MODAL_INTERFACES) {
     });
   };
 
-  return { openModal, closeModal };
+  const openModal = () => {
+    openModalWithMessage();
+  };
+
+  return {
+    openModal,
+    openModalWithMessage,
+    closeModal,
+  };
 }

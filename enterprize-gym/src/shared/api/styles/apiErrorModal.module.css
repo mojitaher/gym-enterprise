@@ -1,0 +1,15 @@
+.errorModal {
+    @apply flex flex-col items-center justify-center gap-4 w-full max-w-md rounded-xl bg-Error1 p-6 shadow-lg;
+}
+
+.errorIcon {
+    @apply flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-500;
+}
+
+.errorTitle {
+    @apply text-lg font-bold text-gray-800;
+}
+
+.errorMessage {
+    @apply text-sm leading-7 text-gray-600 text-center;
+}
