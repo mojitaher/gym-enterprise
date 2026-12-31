@@ -41,14 +41,5 @@ export const ATTENDANCE_DATA: AttendanceCategory[] = [
     endTime: "18:00",
     traineesCount: 10,
   },
-  {
-    id: "kids-yoga",
-    title: "Kids Yoga",
-    planName: "Kids Yoga",
-    coachName: "Neda Hosseini",
-    days: ["Sunday", "Tuesday"],
-    startTime: "17:00",
-    endTime: "18:00",
-    traineesCount: 10,
-  },
+  
 ];

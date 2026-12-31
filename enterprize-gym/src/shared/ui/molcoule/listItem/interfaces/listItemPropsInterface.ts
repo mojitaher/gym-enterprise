@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 
 export default interface LIST_ITEM_PROPS_INTERFACE {
   avatar?: string;
@@ -7,4 +8,5 @@ export default interface LIST_ITEM_PROPS_INTERFACE {
   icon?: boolean;
   className?: string;
   onClick?: () => void;
+  children?: ReactNode;
 }

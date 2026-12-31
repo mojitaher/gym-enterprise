@@ -10,11 +10,9 @@
     margin: 0;
 
     border: 2px solid #3f3f46;
-
     background: rgba(255, 255, 255, 0.04);
 
     color: #ffffff;
-
     cursor: pointer;
 
     transition:
@@ -49,10 +47,32 @@
     box-shadow: 0 0 0 3px rgba(139, 92, 246, .2);
 }
 
-.checkbox[data-checked="true"] {
-    border-color: #8b5cf6;
-    background: #8b5cf6;
+/* ========================= */
+/* Checked inner square      */
+/* ========================= */
+
+.checkbox::after {
+    content: "";
+
+    width: 0;
+    height: 0;
+
+    border-radius: 0.2rem;
+    background: #1265c0;
+
+    transition:
+        width .2s ease,
+        height .2s ease;
 }
+
+.checkbox[data-checked="true"]::after {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+/* ========================= */
+/* Disabled                  */
+/* ========================= */
 
 .checkbox:disabled {
     opacity: .5;
@@ -64,21 +84,5 @@
 /* ========================= */
 
 .icon {
-    width: 0.9rem;
-    height: 0.9rem;
-
-    opacity: 0;
-
-    transform: scale(.6);
-
-    transition:
-        opacity .15s ease,
-        transform .15s ease;
-
-    pointer-events: none;
-}
-
-.checkbox[data-checked="true"] .icon {
-    opacity: 1;
-    transform: scale(1);
+    display: none;
 }

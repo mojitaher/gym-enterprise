@@ -36,6 +36,8 @@ import ReportDetails from "../pages/superadmin-dashboard/components/report/compo
 import SuspendsDetail from "../pages/superadmin-dashboard/components/suspend/components/suspendsDetail";
 import { MANAGER_DASHBOARD_COMPONENT_ENUM } from "../pages/manager-dashboard/enums/ManagerDashboardComponentEnum";
 import { MANAGER_DASHBOARD_COMPONENTS } from "../pages/manager-dashboard/constants/ManagerDashboardConstant";
+import AttendanceDetails from "../pages/manager-dashboard/components/Attendance/AttendanceTrainees/components/AttendanceDetails";
+import PreviousDays from "../pages/manager-dashboard/components/Attendance/AttendanceTrainees/components/perviosDays";
 // import PaymentCallbackPage from "../pages/signup/components/paymentCallback/paymentCallback";
 ///super admin dashbord
 const AnalyticsPage =
@@ -190,6 +192,14 @@ export function AppRouter() {
     path="attendance"
     element={<ManagerAttendancePage />}
   />
+  <Route
+  path="attendance/:categoryId"
+  element={<AttendanceDetails />}
+/>
+<Route
+  path="attendance/previous-days"
+  element={<PreviousDays />}
+/>
 
   <Route
     path="trainees"

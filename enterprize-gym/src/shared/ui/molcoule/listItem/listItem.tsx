@@ -13,6 +13,7 @@ export const ListItem = ({
   onClick,
   icon,
   className,
+  children
 }: LIST_ITEM_PROPS_INTERFACE) => {
   return (
     <div className={clsx(Classes.listItem, className)} onClick={onClick}>
@@ -23,7 +24,8 @@ export const ListItem = ({
       </div>
       <div className={Classes.accept}>
         <span className={Classes.info}>{info}</span>
-        {icon && <img src={Profile} alt="status icon" className={Classes.icon} />}
+         {children}
+        {!children && icon && <img src={Profile} alt="status icon" className={Classes.icon} />}
       </div>
     </div>
   );

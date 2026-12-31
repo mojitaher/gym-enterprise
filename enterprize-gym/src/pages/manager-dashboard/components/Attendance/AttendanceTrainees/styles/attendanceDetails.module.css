@@ -1,0 +1,64 @@
+.container {
+    @apply flex w-full flex-col gap-4;
+}
+
+.searchContainer {
+    @apply w-full;
+}
+
+.traineesList {
+    @apply flex w-full flex-col gap-3;
+}
+
+.traineeInfo {
+    @apply min-w-0 flex-1 bg-button-primary p-3;
+}
+
+.emptyMessage {
+    @apply py-6 text-center text-gray-400;
+}
+
+.actions {
+    @apply mt-auto flex w-full items-center gap-4;
+}
+
+.cancelButton,
+.submitButton {
+    @apply flex-1;
+}
+
+/* Previous Days */
+
+.dateTitle {
+    @apply  font-semibold text-white text-2xl;
+}
+
+.dateDropdowns {
+    @apply flex w-full gap-3;
+}
+
+.dateActions {
+    @apply mt-50 flex w-full gap-4;
+}
+
+.dateActions>* {
+    @apply min-w-0 flex-1;
+}
+
+@media (max-width: 750px) {
+    .container {
+        @apply gap-3;
+    }
+
+    .actions {
+        @apply gap-3;
+    }
+
+    .dateDropdowns {
+        @apply gap-2;
+    }
+
+    .dateActions {
+        @apply gap-3;
+    }
+}

@@ -1,90 +1,106 @@
 .attendance {
-    width: 100%;
-    min-height: 100%;
-    padding: 14px 0;
-    color: #e8edf4;
-    background: #09131b;
-    box-sizing: border-box;
+    @apply box-border min-h-full w-full bg-[#09131b] px-0 py-[14px] text-[#e8edf4];
 }
 
 /* Header */
 
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    width: 100%;
-    margin-bottom: 24px;
+    @apply mb-6 flex w-full flex-row items-end justify-between gap-4;
 }
 
-/* Previous Days Button */
+.searchContainer {
+    @apply min-w-0 flex-1;
+}
 
 .previousDays {
-    width: auto;
+    @apply w-auto shrink-0;
 }
-
 /* Cards Container */
 
 .categories {
-    display: grid;
-    grid-template-columns: repeat(4, 268px);
+    @apply grid w-full grid-cols-4 items-stretch gap-4;
     grid-auto-rows: 218px;
-    gap: 16px;
-    width: 100%;
-    align-items: stretch;
 }
 
 /* SquareCard */
 
 .squareCard {
-    width: 268px;
-    height: 218px;
-    min-width: 0;
-    box-sizing: border-box;
-    cursor: pointer;
+    @apply box-border h-[218px] w-full min-w-0 cursor-pointer;
 }
 
-/* Tablet */
+/* Empty Message */
+
+.emptyMessage {
+    @apply w-full py-6 text-center;
+}
 
 /* Tablet */
 
 @media (min-width: 750px) and (max-width: 1200px) {
     .categories {
-        grid-template-columns: repeat(2, 340px);
-    }
-
-    .squareCard {
-        width: 340px;
-        height: 218px;
-    }
-
-    .previousDays {
-        width: 169px;
+        @apply grid-cols-2;
     }
 }
+
 /* Mobile */
 
 @media (max-width: 750px) {
     .attendance {
-        padding: 12px 0;
+        @apply py-3;
     }
 
     .header {
-        margin-bottom: 18px;
-    }
-
-    .previousDays {
-        width: 100%;
+        @apply mb-[18px];
     }
 
     .categories {
-        grid-template-columns: repeat(2, 177px);
-        grid-auto-rows: 218px;
-        gap: 14px;
+        @apply grid-cols-2 gap-[14px];
     }
+}
+.container {
+  @apply flex w-full flex-col gap-4;
+}
 
-    .squareCard {
-        width: 177px;
-        height: 218px;
-    }
+.searchContainer {
+  @apply w-full;
+}
+
+.traineesList {
+  @apply flex w-full flex-col gap-3;
+}
+
+.traineeRow {
+  @apply flex w-full items-center justify-between gap-3
+    rounded-full bg-[#607f9e] px-4 py-2;
+}
+
+.traineeInfo {
+  @apply min-w-0 flex-1 bg-transparent p-0;
+}
+
+.emptyMessage {
+  @apply py-6 text-center text-gray-400;
+}
+
+.actions {
+  @apply mt-2 flex w-full items-center gap-4;
+}
+
+.cancelButton,
+.submitButton {
+  @apply flex-1;
+}
+
+@media (max-width: 750px) {
+  .container {
+    @apply gap-3;
+  }
+
+  .traineeRow {
+    @apply px-3 py-2;
+  }
+
+  .actions {
+    @apply gap-3;
+  }
 }
