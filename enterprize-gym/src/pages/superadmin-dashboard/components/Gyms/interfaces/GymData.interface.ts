@@ -4,6 +4,6 @@ export interface GymData {
   name: string;
   address: string;
   managerName: string;
-  avatar: string;
+  avatar?: string;
   icon: string;
 }

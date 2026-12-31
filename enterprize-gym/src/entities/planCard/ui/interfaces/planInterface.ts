@@ -1,4 +1,5 @@
 import type { ACTIVITY_PERIOD_TYPE } from "../types/activityPeriodType";
+import type { ACTIVITY_STATUS_TYPE } from "../types/activitystatusType";
 
 export interface PLAN_INTERFACE {
   id: number;
@@ -8,4 +9,5 @@ export interface PLAN_INTERFACE {
   present?: number;
   absent?: number;
   month:ACTIVITY_PERIOD_TYPE;
+  status:ACTIVITY_STATUS_TYPE;
 }

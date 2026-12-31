@@ -38,6 +38,7 @@ import { MANAGER_DASHBOARD_COMPONENT_ENUM } from "../pages/manager-dashboard/enu
 import { MANAGER_DASHBOARD_COMPONENTS } from "../pages/manager-dashboard/constants/ManagerDashboardConstant";
 import AttendanceDetails from "../pages/manager-dashboard/components/Attendance/AttendanceTrainees/components/AttendanceDetails";
 import PreviousDays from "../pages/manager-dashboard/components/Attendance/AttendanceTrainees/components/perviosDays";
+import TraineeDetails from "../pages/manager-dashboard/components/trainees/components/traineesDetail";
 // import PaymentCallbackPage from "../pages/signup/components/paymentCallback/paymentCallback";
 ///super admin dashbord
 const AnalyticsPage =
@@ -205,6 +206,10 @@ export function AppRouter() {
     path="trainees"
     element={<ManagerTraineesPage />}
   />
+  <Route
+  path="trainees/:traineeId"
+  element={<TraineeDetails />}
+/>
 
   <Route
     path="plans"

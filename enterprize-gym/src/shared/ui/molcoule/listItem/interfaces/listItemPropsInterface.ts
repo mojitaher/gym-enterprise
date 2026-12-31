@@ -5,7 +5,7 @@ export default interface LIST_ITEM_PROPS_INTERFACE {
   username?: string;
   secondaryInfo?: string;
   info?: string|number;
-  icon?: boolean;
+  icon?: string;
   className?: string;
   onClick?: () => void;
   children?: ReactNode;

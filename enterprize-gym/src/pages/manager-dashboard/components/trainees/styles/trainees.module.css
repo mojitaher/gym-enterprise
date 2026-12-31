@@ -1,0 +1,238 @@
+/* ================= TRAINEES ================= */
+
+.container {
+    @apply flex w-full flex-col gap-5 text-white;
+}
+
+.title {
+    @apply text-xl font-semibold;
+}
+
+.actions {
+    @apply flex w-[80%] gap-4;
+}
+
+.actionButton {
+    @apply min-w-0 flex-1;
+}
+
+.searchContainer {
+    @apply w-full;
+}
+
+.traineesList {
+    @apply flex w-full flex-col gap-3;
+}
+
+.traineeItem {
+    @apply min-h-16 w-full cursor-pointer rounded-full bg-[#607F9F] px-3 py-2 text-white;
+}
+
+.emptyMessage {
+    @apply py-8 text-center text-sm text-gray-400;
+}
+
+
+/* ================= TRAINEE DETAILS ================= */
+
+.profileCard {
+    @apply flex w-full flex-col gap-5 rounded-xl bg-button-primary p-5;
+}
+
+.profileHeader {
+    @apply flex w-full items-center justify-between;
+}
+
+.profileIdentity {
+    @apply flex items-center gap-3;
+}
+
+.profileHeading {
+    @apply flex flex-col gap-1;
+}
+
+.profileName {
+    @apply text-lg font-semibold;
+}
+
+.profileAge {
+    @apply text-sm text-gray-300;
+}
+
+.profileUserIcon {
+    @apply flex size-9 cursor-pointer items-center justify-center rounded-full;
+}
+
+.profileUserIcon img {
+    @apply size-5;
+}
+
+.profileDetails {
+    @apply flex flex-col gap-4;
+}
+
+.profileDetail {
+    @apply flex items-center gap-3 text-sm;
+}
+.promoteButton{
+    @apply w-89.5
+}
+.profileDetail img {
+    @apply size-5 object-contain;
+}
+
+.membershipStatus {
+    @apply flex items-center gap-2 text-sm;
+}
+
+
+/* ================= TRAINEE PLANS ================= */
+
+.plansSection {
+    @apply flex w-full flex-col gap-4;
+}
+
+.plansHeader {
+    @apply flex w-full items-center justify-between;
+}
+
+.plansTitle {
+    @apply mb-12.5 text-lg font-semibold text-white;
+}
+
+.addPlanButton {
+    @apply flex size-9 cursor-pointer items-center justify-center rounded-full text-4xl font-medium text-white;
+}
+
+.addPlanButton:hover {
+    @apply text-blue-500;
+}
+
+.plansList {
+    @apply grid w-full grid-cols-2 gap-4;
+}
+
+.traineePlanCard {
+    @apply w-full;
+    max-width: 535px;
+}
+
+
+/* ================= PLAN STATUS ================= */
+
+.planCard {
+    @apply flex w-full flex-col gap-3 rounded-xl bg-button-primary p-4;
+}
+
+.planHeader {
+    @apply flex items-center justify-between gap-3;
+}
+
+.planName {
+    @apply text-base font-semibold;
+}
+
+.planDates {
+    @apply flex flex-col gap-2 text-sm text-gray-300;
+}
+
+.active {
+    @apply rounded-full bg-green-500/15 px-3 py-1 text-xs text-green-400;
+}
+
+.expired {
+    @apply rounded-full bg-red-500/15 px-3 py-1 text-xs text-red-400;
+}
+
+.pending {
+    @apply rounded-full bg-yellow-500/15 px-3 py-1 text-xs text-yellow-400;
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+
+    .actions {
+        @apply w-full;
+    }
+
+    .plansList {
+        @apply grid-cols-1;
+    }
+
+    .traineePlanCard {
+        @apply w-full;
+        max-width: 100%;
+    }
+
+    .profileCard {
+        @apply w-full;
+    }
+        .promoteButton {
+            @apply w-full
+        }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 750px) {
+
+    .container {
+        @apply gap-4;
+    }
+
+    .actions {
+        @apply w-full gap-2;
+    }
+
+    .traineesList {
+        @apply gap-2;
+    }
+
+    .profileCard {
+        @apply w-full p-4;
+    }
+
+    .profileDetails {
+        @apply gap-3;
+    }
+
+    .plansSection {
+        @apply w-full;
+    }
+
+    .plansHeader {
+        @apply w-full;
+    }
+
+    .plansTitle {
+        @apply mb-4;
+    }
+
+    .addPlanButton {
+        @apply size-10;
+    }
+
+    .plansList {
+        @apply w-full grid-cols-1 gap-3;
+    }
+
+    .traineePlanCard {
+        @apply w-full;
+        max-width: 100%;
+    }
+
+    .planCard {
+        @apply w-full p-3;
+    }
+
+    .planHeader {
+        @apply flex-wrap;
+    }
+        .promoteButton {
+            @apply w-full
+        }
+
+}

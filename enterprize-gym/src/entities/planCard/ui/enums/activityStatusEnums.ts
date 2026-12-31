@@ -1,0 +1,4 @@
+export enum ACTIVITY_STATUS_ENUM{
+    ACTIVE='ACTIVE',
+    DEACTIVE='DEACTIVE'
+}

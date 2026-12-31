@@ -8,6 +8,7 @@ import { removeSpaces } from "../../../../shared/utils/string.utils";
 import type { GymData } from "./interfaces/GymData.interface";
 
 import Classes from "./styles/Gyms.module.css";
+import Profile from '../../../../assets/icons/profile2.svg'
 
 const MOCK_GYMS: GymData[] = [
   {
@@ -15,7 +16,7 @@ const MOCK_GYMS: GymData[] = [
     name: "باشگاه بدنسازی پارس",
     address: "تهران، خیابان ولیعصر",
     managerName: "علی رضایی",
-    avatar: "https://api.dicebear.com/7.x/initials/svg?seed=پارس",
+    avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${name}`,
     icon: "/icons/active.svg",
   },
   {
@@ -117,7 +118,7 @@ export default function Gyms() {
               onClick={() => handleDetail(gym.id)}
               avatar={gym.avatar}
               username={gym.name}
-              icon
+              icon={Profile}
               className={Classes.listItems}
             />
           ))

@@ -5,7 +5,7 @@
 
 .planCard {
     @apply rounded-[16px]  bg-white px-[8px] py-[16px];
-    width: 273px;
+    width: 100%;
     background-color: #94B3D3;
     height: 175px;
     display: flex;
@@ -50,7 +50,21 @@
     line-height: 100%;
     letter-spacing: 0;
 }
+.status {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    border-radius: 50%;
+}
 
+.active {
+    background-color: #22c55e;
+}
+
+.deactive {
+    background-color: #ef4444;
+}
 
 /* ============ Separator ============ */
 .separator {
